@@ -1,16 +1,486 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth bg-slate-900">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html, body { width: 100%; height: 100%; overflow: hidden; }
-        iframe { width: 100%; height: 100%; border: none; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaishnavi | Data Analyst</title>
+  <meta name="description" content="Portfolio of Vaishnavi, a Data Analyst skilled in Python, SQL, Power BI, Tableau, and Machine Learning. MCA student at COER University." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            accent: {
+              DEFAULT: '#22d3ee',
+              soft: '#67e8f9',
+            },
+          },
+          boxShadow: {
+            glow: '0 0 20px rgba(34, 211, 238, 0.35)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    html { scroll-padding-top: 5rem; }
+    .glass { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(10px); }
+    .grid-bg {
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(34,211,238,0.12), transparent 40%),
+        radial-gradient(circle at 80% 0%, rgba(45,212,191,0.10), transparent 45%);
+    }
+  </style>
 </head>
-<body>
-    <iframe src="https://profile-photo-update-1.preview.emergentagent.com/?utm_source=share%20this%20is%20my%20comcplete%20website%20link%20pleace%20update%20linkdln%20url%20https://www.linkedin.com/in/vaishnavi1424/"></iframe>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased selection:bg-cyan-400/30">
+
+  <!-- Header / Navbar -->
+  <header class="fixed top-0 inset-x-0 z-50 glass border-b border-slate-800">
+    <nav class="max-w-6xl mx-auto flex items-center justify-between px-4 sm:px-6 py-3">
+      <a href="#home" class="text-lg font-bold tracking-tight">
+        <span class="text-accent">V</span>aishnavi<span class="text-accent">.</span>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <li><a href="#home" class="hover:text-accent transition-colors">Home</a></li>
+        <li><a href="#about" class="hover:text-accent transition-colors">About</a></li>
+        <li><a href="#skills" class="hover:text-accent transition-colors">Skills</a></li>
+        <li><a href="#projects" class="hover:text-accent transition-colors">Projects</a></li>
+        <li><a href="#education" class="hover:text-accent transition-colors">Education</a></li>
+        <li><a href="#contact" class="hover:text-accent transition-colors">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <a href="resume.pdf" download target="_blank" rel="noopener"
+           class="hidden sm:inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-slate-900 shadow-glow hover:bg-accent-soft transition-all">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Resume
+        </a>
+        <!-- Mobile menu toggle -->
+        <button id="menuBtn" aria-label="Open menu" class="md:hidden inline-flex items-center justify-center rounded-lg border border-slate-700 p-2 text-slate-200 hover:border-accent transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-slate-800 glass">
+      <ul class="flex flex-col px-4 py-3 text-sm font-medium text-slate-300">
+        <li><a href="#home" class="block py-2 hover:text-accent">Home</a></li>
+        <li><a href="#about" class="block py-2 hover:text-accent">About</a></li>
+        <li><a href="#skills" class="block py-2 hover:text-accent">Skills</a></li>
+        <li><a href="#projects" class="block py-2 hover:text-accent">Projects</a></li>
+        <li><a href="#education" class="block py-2 hover:text-accent">Education</a></li>
+        <li><a href="#contact" class="block py-2 hover:text-accent">Contact</a></li>
+        <li><a href="resume.pdf" download target="_blank" rel="noopener" class="mt-2 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 font-semibold text-slate-900">Download Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="grid-bg pt-28 pb-20 sm:pt-36 sm:pb-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-5 gap-10 items-center">
+        <div class="md:col-span-3">
+          <p class="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-800/50 px-3 py-1 text-xs font-medium text-accent-soft">
+            <span class="h-2 w-2 rounded-full bg-accent animate-pulse"></span>
+            Open to Data Analyst roles
+          </p>
+          <h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-balance">
+            Vaishnavi <span class="text-slate-500">|</span> <span class="text-accent">Data Analyst</span>
+          </h1>
+          <p class="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-slate-300 text-pretty">
+            I turn raw data into clear, actionable insights. Skilled in Python, SQL, Power BI,
+            and Machine Learning, I build analytics systems and dashboards that help teams make
+            confident, data-driven decisions.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="#projects" class="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-slate-900 shadow-glow hover:bg-accent-soft transition-all">
+              View Projects
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 rounded-full border border-slate-600 px-6 py-3 text-sm font-semibold text-slate-100 hover:border-accent hover:text-accent transition-all">
+              Contact Me
+            </a>
+          </div>
+
+          <!-- Socials -->
+          <div class="mt-8 flex items-center gap-4">
+            <a href="https://github.com/vaishnavi1420" target="_blank" rel="noopener" aria-label="GitHub"
+               class="rounded-full border border-slate-700 p-2.5 text-slate-300 hover:text-accent hover:border-accent transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.74.5 12.02c0 5.1 3.29 9.42 7.86 10.95.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.71 5.41-5.28 5.69.42.36.79 1.07.79 2.16v3.2c0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12.02C23.5 5.74 18.27.5 12 .5Z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/vaishnavi" target="_blank" rel="noopener" aria-label="LinkedIn"
+               class="rounded-full border border-slate-700 p-2.5 text-slate-300 hover:text-accent hover:border-accent transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
+            </a>
+            <a href="mailto:vaishnavi@example.com" aria-label="Email"
+               class="rounded-full border border-slate-700 p-2.5 text-slate-300 hover:text-accent hover:border-accent transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero card -->
+        <div class="md:col-span-2">
+          <div class="glass rounded-2xl border border-slate-800 p-6 shadow-glow">
+            <div class="flex items-center gap-4">
+              <div class="grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-cyan-400 to-teal-500 text-2xl font-extrabold text-slate-900">V</div>
+              <div>
+                <p class="font-semibold text-lg">Vaishnavi</p>
+                <p class="text-sm text-slate-400">Data Analyst • MCA, COER University</p>
+              </div>
+            </div>
+            <dl class="mt-6 grid grid-cols-3 gap-3 text-center">
+              <div class="rounded-xl bg-slate-800/60 p-3">
+                <dt class="text-xs text-slate-400">Projects</dt>
+                <dd class="text-xl font-bold text-accent">3+</dd>
+              </div>
+              <div class="rounded-xl bg-slate-800/60 p-3">
+                <dt class="text-xs text-slate-400">Tools</dt>
+                <dd class="text-xl font-bold text-accent">7+</dd>
+              </div>
+              <div class="rounded-xl bg-slate-800/60 p-3">
+                <dt class="text-xs text-slate-400">Certs</dt>
+                <dd class="text-xl font-bold text-accent">2+</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-20 border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl sm:text-4xl font-bold">About <span class="text-accent">Me</span></h2>
+          <div class="mt-2 h-1 w-16 rounded bg-accent"></div>
+        </div>
+        <div class="mt-8 grid md:grid-cols-2 gap-10">
+          <div class="space-y-4 text-slate-300 leading-relaxed">
+            <p>
+              I'm a data enthusiast currently pursuing my <strong class="text-slate-100">Master of Computer Applications (MCA)</strong>
+              at <strong class="text-slate-100">COER University</strong>. My focus is on transforming complex datasets
+              into meaningful, decision-ready insights.
+            </p>
+            <p>
+              With a strong foundation in analytical thinking and problem-solving, I enjoy building end-to-end
+              data pipelines &mdash; from cleaning and modeling data to designing interactive dashboards and
+              predictive machine learning systems.
+            </p>
+            <p>
+              I&apos;m passionate about uncovering patterns, improving processes, and communicating findings clearly
+              through visualization tools like Power BI and Tableau.
+            </p>
+          </div>
+          <div class="grid gap-4">
+            <div class="glass rounded-xl border border-slate-800 p-5">
+              <h3 class="font-semibold text-accent">Problem Solving</h3>
+              <p class="mt-1 text-sm text-slate-400">Breaking down complex business questions into structured, data-backed solutions.</p>
+            </div>
+            <div class="glass rounded-xl border border-slate-800 p-5">
+              <h3 class="font-semibold text-accent">Data Analytics</h3>
+              <p class="mt-1 text-sm text-slate-400">Exploratory analysis, statistical modeling, and clear storytelling with data.</p>
+            </div>
+            <div class="glass rounded-xl border border-slate-800 p-5">
+              <h3 class="font-semibold text-accent">Continuous Learning</h3>
+              <p class="mt-1 text-sm text-slate-400">Always exploring new tools and techniques in the data and ML ecosystem.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="py-20 border-t border-slate-800 grid-bg">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl sm:text-4xl font-bold">Skills &amp; <span class="text-accent">Tools</span></h2>
+          <div class="mt-2 h-1 w-16 rounded bg-accent"></div>
+          <p class="mt-4 text-slate-400">Technologies I use to collect, analyze, and visualize data.</p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          <!-- skill card -->
+          <div class="group glass rounded-xl border border-slate-800 p-5 hover:border-accent hover:shadow-glow transition-all">
+            <div class="text-2xl font-extrabold text-accent">Py</div>
+            <h3 class="mt-3 font-semibold">Python</h3>
+            <p class="text-xs text-slate-400 mt-1">Pandas, NumPy, scikit-learn</p>
+          </div>
+          <div class="group glass rounded-xl border border-slate-800 p-5 hover:border-accent hover:shadow-glow transition-all">
+            <div class="text-2xl font-extrabold text-accent">SQL</div>
+            <h3 class="mt-3 font-semibold">SQL</h3>
+            <p class="text-xs text-slate-400 mt-1">Joins, CTEs, window functions</p>
+          </div>
+          <div class="group glass rounded-xl border border-slate-800 p-5 hover:border-accent hover:shadow-glow transition-all">
+            <div class="text-2xl font-extrabold text-accent">My</div>
+            <h3 class="mt-3 font-semibold">MySQL</h3>
+            <p class="text-xs text-slate-400 mt-1">Schema design, optimization</p>
+          </div>
+          <div class="group glass rounded-xl border border-slate-800 p-5 hover:border-accent hover:shadow-glow transition-all">
+            <div class="text-2xl font-extrabold text-accent">PBI</div>
+            <h3 class="mt-3 font-semibold">Power BI</h3>
+            <p class="text-xs text-slate-400 mt-1">DAX, interactive dashboards</p>
+          </div>
+          <div class="group glass rounded-xl border border-slate-800 p-5 hover:border-accent hover:shadow-glow transition-all">
+            <div class="text-2xl font-extrabold text-accent">Xls</div>
+            <h3 class="mt-3 font-semibold">Excel</h3>
+            <p class="text-xs text-slate-400 mt-1">Pivot tables, VLOOKUP, charts</p>
+          </div>
+          <div class="group glass rounded-xl border border-slate-800 p-5 hover:border-accent hover:shadow-glow transition-all">
+            <div class="text-2xl font-extrabold text-accent">Tab</div>
+            <h3 class="mt-3 font-semibold">Tableau</h3>
+            <p class="text-xs text-slate-400 mt-1">Visual analytics, storyboards</p>
+          </div>
+          <div class="group glass rounded-xl border border-slate-800 p-5 hover:border-accent hover:shadow-glow transition-all">
+            <div class="text-2xl font-extrabold text-accent">ML</div>
+            <h3 class="mt-3 font-semibold">Machine Learning</h3>
+            <p class="text-xs text-slate-400 mt-1">Classification, regression</p>
+          </div>
+          <div class="group glass rounded-xl border border-slate-800 p-5 hover:border-accent hover:shadow-glow transition-all">
+            <div class="text-2xl font-extrabold text-accent">Viz</div>
+            <h3 class="mt-3 font-semibold">Data Viz</h3>
+            <p class="text-xs text-slate-400 mt-1">Matplotlib, Seaborn</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="py-20 border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl sm:text-4xl font-bold">Featured <span class="text-accent">Projects</span></h2>
+          <div class="mt-2 h-1 w-16 rounded bg-accent"></div>
+          <p class="mt-4 text-slate-400">A selection of analytics and machine learning projects I&apos;ve built.</p>
+        </div>
+
+        <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Project 1 -->
+          <article class="flex flex-col glass rounded-2xl border border-slate-800 overflow-hidden hover:border-accent hover:shadow-glow transition-all">
+            <div class="h-32 bg-gradient-to-br from-cyan-500/20 to-teal-500/10 grid place-items-center border-b border-slate-800">
+              <span class="text-2xl font-extrabold text-accent">UPIShield</span>
+            </div>
+            <div class="flex flex-col flex-1 p-6">
+              <h3 class="text-lg font-semibold">UPIShield</h3>
+              <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+                Real-time UPI fraud detection &amp; analytics system that flags suspicious transactions
+                using machine learning and live monitoring dashboards.
+              </p>
+              <ul class="mt-4 space-y-1 text-xs text-slate-400">
+                <li>• Real-time transaction scoring</li>
+                <li>• Anomaly detection pipeline</li>
+                <li>• Interactive fraud analytics dashboard</li>
+              </ul>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-accent-soft">Python</span>
+                <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-accent-soft">scikit-learn</span>
+                <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-accent-soft">Power BI</span>
+              </div>
+              <div class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent">
+                <span class="rounded-md bg-accent/10 px-2 py-1">~96% detection accuracy</span>
+              </div>
+              <a href="https://github.com/vaishnavi1420" target="_blank" rel="noopener"
+                 class="mt-5 inline-flex items-center justify-center gap-2 rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium hover:border-accent hover:text-accent transition-colors">
+                View Code
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="flex flex-col glass rounded-2xl border border-slate-800 overflow-hidden hover:border-accent hover:shadow-glow transition-all">
+            <div class="h-32 bg-gradient-to-br from-teal-500/20 to-cyan-500/10 grid place-items-center border-b border-slate-800">
+              <span class="text-xl font-extrabold text-accent text-center px-2">AI Cricket Analytics</span>
+            </div>
+            <div class="flex flex-col flex-1 p-6">
+              <h3 class="text-lg font-semibold">AI Cricket Analytics</h3>
+              <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+                Commentary &amp; performance predictive system that analyzes player and match data to
+                forecast outcomes and generate insights.
+              </p>
+              <ul class="mt-4 space-y-1 text-xs text-slate-400">
+                <li>• Player performance prediction</li>
+                <li>• Match outcome modeling</li>
+                <li>• Automated insight generation</li>
+              </ul>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-accent-soft">Python</span>
+                <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-accent-soft">Pandas</span>
+                <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-accent-soft">ML</span>
+              </div>
+              <div class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent">
+                <span class="rounded-md bg-accent/10 px-2 py-1">~90% prediction accuracy</span>
+              </div>
+              <a href="https://github.com/vaishnavi1420" target="_blank" rel="noopener"
+                 class="mt-5 inline-flex items-center justify-center gap-2 rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium hover:border-accent hover:text-accent transition-colors">
+                View Code
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="flex flex-col glass rounded-2xl border border-slate-800 overflow-hidden hover:border-accent hover:shadow-glow transition-all">
+            <div class="h-32 bg-gradient-to-br from-cyan-500/20 to-emerald-500/10 grid place-items-center border-b border-slate-800">
+              <span class="text-lg font-extrabold text-accent text-center px-2">Retail DB Management</span>
+            </div>
+            <div class="flex flex-col flex-1 p-6">
+              <h3 class="text-lg font-semibold">Retail Database Management</h3>
+              <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+                MySQL-based sales &amp; inventory analysis system for tracking stock, revenue trends,
+                and customer purchasing patterns.
+              </p>
+              <ul class="mt-4 space-y-1 text-xs text-slate-400">
+                <li>• Normalized relational schema</li>
+                <li>• Sales &amp; inventory reporting</li>
+                <li>• Complex analytical queries</li>
+              </ul>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-accent-soft">MySQL</span>
+                <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-accent-soft">SQL</span>
+                <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-accent-soft">Excel</span>
+              </div>
+              <div class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent">
+                <span class="rounded-md bg-accent/10 px-2 py-1">15+ analytical queries</span>
+              </div>
+              <a href="https://github.com/vaishnavi1420" target="_blank" rel="noopener"
+                 class="mt-5 inline-flex items-center justify-center gap-2 rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium hover:border-accent hover:text-accent transition-colors">
+                View Code
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section id="education" class="py-20 border-t border-slate-800 grid-bg">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl sm:text-4xl font-bold">Education &amp; <span class="text-accent">Certifications</span></h2>
+          <div class="mt-2 h-1 w-16 rounded bg-accent"></div>
+        </div>
+
+        <div class="mt-10 grid md:grid-cols-2 gap-10">
+          <!-- Education -->
+          <div>
+            <h3 class="text-lg font-semibold text-accent-soft mb-4">Education</h3>
+            <div class="space-y-4">
+              <div class="glass rounded-xl border border-slate-800 p-5">
+                <p class="font-semibold">Master of Computer Applications (MCA)</p>
+                <p class="text-sm text-slate-400">COER University</p>
+              </div>
+              <div class="glass rounded-xl border border-slate-800 p-5">
+                <p class="font-semibold">Bachelor of Computer Applications (BCA)</p>
+                <p class="text-sm text-slate-400">Maa Shakumbhari University</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Certifications -->
+          <div>
+            <h3 class="text-lg font-semibold text-accent-soft mb-4">Certifications</h3>
+            <div class="space-y-4">
+              <div class="glass rounded-xl border border-slate-800 p-5 flex items-start gap-3">
+                <span class="mt-1 h-2.5 w-2.5 rounded-full bg-accent"></span>
+                <div>
+                  <p class="font-semibold">Oracle Certified Associate</p>
+                  <p class="text-sm text-slate-400">Database &amp; SQL fundamentals</p>
+                </div>
+              </div>
+              <div class="glass rounded-xl border border-slate-800 p-5 flex items-start gap-3">
+                <span class="mt-1 h-2.5 w-2.5 rounded-full bg-accent"></span>
+                <div>
+                  <p class="font-semibold">Deloitte Job Simulation</p>
+                  <p class="text-sm text-slate-400">Data analytics &amp; forensic technology</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-12">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-bold">Get In <span class="text-accent">Touch</span></h2>
+          <div class="mt-2 h-1 w-16 rounded bg-accent"></div>
+          <p class="mt-5 text-slate-300 leading-relaxed max-w-md">
+            Have a role, project, or collaboration in mind? I&apos;d love to hear about it.
+            Reach out and I&apos;ll get back to you as soon as possible.
+          </p>
+          <div class="mt-6 space-y-3">
+            <a href="mailto:vaishnavi@example.com" class="flex items-center gap-3 text-slate-300 hover:text-accent transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              vaishnavi@example.com
+            </a>
+            <a href="https://github.com/vaishnavi1420" target="_blank" rel="noopener" class="flex items-center gap-3 text-slate-300 hover:text-accent transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.74.5 12.02c0 5.1 3.29 9.42 7.86 10.95.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.71 5.41-5.28 5.69.42.36.79 1.07.79 2.16v3.2c0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12.02C23.5 5.74 18.27.5 12 .5Z"/></svg>
+              github.com/vaishnavi1420
+            </a>
+          </div>
+        </div>
+
+        <form class="glass rounded-2xl border border-slate-800 p-6 space-y-4" onsubmit="event.preventDefault(); this.reset(); alert('Thanks! Your message has been noted.');">
+          <div>
+            <label for="name" class="block text-sm font-medium text-slate-300">Name</label>
+            <input id="name" name="name" type="text" required
+                   class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-800/60 px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                   placeholder="Your name" />
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-medium text-slate-300">Email</label>
+            <input id="email" name="email" type="email" required
+                   class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-800/60 px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                   placeholder="you@example.com" />
+          </div>
+          <div>
+            <label for="message" class="block text-sm font-medium text-slate-300">Message</label>
+            <textarea id="message" name="message" rows="4" required
+                      class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-800/60 px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                      placeholder="Tell me about your project or role..."></textarea>
+          </div>
+          <button type="submit"
+                  class="w-full rounded-full bg-accent px-6 py-3 text-sm font-semibold text-slate-900 shadow-glow hover:bg-accent-soft transition-all">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+      <p>&copy; <span id="year"></span> Vaishnavi. All rights reserved.</p>
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/vaishnavi1420" target="_blank" rel="noopener" class="hover:text-accent transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/vaishnavi" target="_blank" rel="noopener" class="hover:text-accent transition-colors">LinkedIn</a>
+        <a href="mailto:vaishnavi@example.com" class="hover:text-accent transition-colors">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach((link) =>
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'))
+    );
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
